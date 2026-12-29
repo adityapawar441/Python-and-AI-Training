@@ -1,0 +1,31 @@
+# Titanic survival analysis
+
+[Open the executed notebook](Titanic.ipynb) · [Source dataset](https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv)
+
+Of 891 passengers in the sample, 342 survived (38.4%). Survival rates decreased from first to third class for both recorded sexes. The biggest gap between adjacent classes occurred at different points for each group.
+
+![Survival by passenger class and sex. First class had the highest survival rate for each sex.](charts/class.png)
+
+## Age and family
+
+Children under 13 had the highest observed survival rate among passengers with known ages (58.0%). Age was missing for 177 passengers. The notebook shows their outcomes separately so that dropping them does not change the overall rate.
+
+![Survival by age band, including the 177 passengers of unknown age](charts/age.png)
+
+Passengers with recorded family aboard had higher survival rates within every class. The difference was largest in second class, where 63.8% of passengers with family survived compared with 34.6% of those without recorded family. These are observational comparisons.
+
+## Run locally
+
+Use Python 3.11–3.14. From the project folder, run the following in Windows PowerShell.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m jupyter lab Titanic.ipynb
+~~~
+
+Choose **Restart Kernel and Run All Cells**. The notebook reads the bundled CSV and regenerates both charts. No API key or network access is required after setup.
+
+## Data checks
+
+The notebook checks the input dimensions, class labels, survival codes, family flags and group totals. It keeps repeated rows because the dataset lacks unique passenger IDs. See the notebook for denominators, missing values and limitations.
