@@ -5,7 +5,7 @@
     "x": 18,
     "y": 14,
     "width": 1404,
-    "height": 90,
+    "height": 62,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -97,24 +97,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Titanic   /   What could distort the comparison?",
+                    "value": "TITANIC    /    02     Sample size and age coverage",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
+                      "fontSize": "21pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "EVIDENCE     •     Inspect group sizes, recorded fares and age coverage. Filters apply to this page only.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "fontWeight": "normal",
                       "color": "#FFFFFF"
                     }
                   }

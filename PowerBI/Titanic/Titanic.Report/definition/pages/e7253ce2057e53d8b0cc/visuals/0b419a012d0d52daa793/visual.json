@@ -5,7 +5,7 @@
     "x": 18,
     "y": 14,
     "width": 1404,
-    "height": 90,
+    "height": 62,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -97,24 +97,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Titanic   /   Who survived?",
+                    "value": "TITANIC    /    01     Passenger survival",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
+                      "fontSize": "21pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "HISTORICAL SAMPLE     •     Compare passenger groups using the four filters. Select a bar to cross-filter the page.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "fontWeight": "normal",
                       "color": "#FFFFFF"
                     }
                   }

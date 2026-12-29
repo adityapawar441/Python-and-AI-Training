@@ -3,14 +3,14 @@
   "name": "149f8b27f3475ba28409",
   "position": {
     "x": 18,
-    "y": 707,
-    "width": 1404,
-    "height": 175,
+    "y": 591,
+    "width": 610,
+    "height": 294,
     "z": 12000,
     "tabOrder": 12000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "donutChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -27,7 +27,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E1ECF3'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E1ECF3'"
+                      "Value": "'#DEE6EC'"
                     }
                   }
                 }
@@ -86,70 +86,296 @@
             }
           }
         }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Survivors by boarding port'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18364B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "general": [
+      "legend": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Full sample   /   342 of 891 passengers survived",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
-                      "fontWeight": "bold",
-                      "color": "#14374C"
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#365689'"
                     }
                   }
-                ]
-              },
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
               {
-                "textRuns": [
-                  {
-                    "value": "First-class survival was 63.0%, compared with 24.2% in third class. The class gradient is also visible within each recorded sex.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#14374C"
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Embarkation"
+                          }
+                        },
+                        "Property": "Port"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Southampton'"
+                      }
                     }
                   }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Try filtering to third class. Female survival was 50.0% and male survival was 13.5%. Compare the underlying counts on page 2.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#14374C"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0C9286'"
                     }
                   }
-                ]
-              },
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
               {
-                "textRuns": [
-                  {
-                    "value": "These patterns describe the sample. They cannot isolate a causal effect of class, sex or age.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "fontWeight": "normal",
-                      "color": "#14374C"
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Embarkation"
+                          }
+                        },
+                        "Property": "Port"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Cherbourg'"
+                      }
                     }
                   }
-                ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5A23D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Embarkation"
+                          }
+                        },
+                        "Property": "Port"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Queenstown'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#AF6681'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Embarkation"
+                          }
+                        },
+                        "Property": "Port"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Unknown'"
+                      }
+                    }
+                  }
+                }
               }
             ]
           }
         }
       ]
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Embarkation"
+                    }
+                  },
+                  "Property": "Port"
+                }
+              },
+              "queryRef": "Embarkation.Port",
+              "nativeQueryRef": "Port",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Passengers"
+                    }
+                  },
+                  "Property": "Survivors"
+                }
+              },
+              "queryRef": "Passengers.Survivors",
+              "nativeQueryRef": "Survivors"
+            }
+          ]
+        }
+      }
     }
   }
 }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "6d5feacbd2325ed7b309",
   "position": {
-    "x": 722,
-    "y": 334,
-    "width": 700,
-    "height": 359,
-    "z": 11000,
-    "tabOrder": 11000
+    "x": 640,
+    "y": 591,
+    "width": 782,
+    "height": 294,
+    "z": 13000,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Passenger counts behind each rate'"
+                  "Value": "'Counts and survival rates by class and sex'"
                 }
               }
             },

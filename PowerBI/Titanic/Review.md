@@ -9,7 +9,7 @@ Source: the 891 rows of the Seaborn Titanic CSV bundled in this repository. The 
 1. Start with all filters clear. Check 891 passengers, 342 survivors and 38.4% survival.
 2. Filter First and Female. Check 91 survivors among 94 passengers (96.8%). Reset with the slicer erasers.
 3. On Evidence compare the two age rates. Removing the 177 missing ages would exclude a group with lower survival. Explain why missingness matters before drawing conclusions.
-4. The narrative panels describe the full sample. The measures and charts respond to filters.
+4. Select a port in the Survival ring chart or a class in the Evidence treemap to filter the other visuals. Select it again to clear the selection.
 
 ## Data model
 
