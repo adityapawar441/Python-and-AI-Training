@@ -1,5 +1,15 @@
 # Titanic survival analysis
 
+## Power BI Desktop reports
+
+- **Titanic survival** · [Download the Power BI project](https://github.com/adityapawar441/Python-and-AI-Training/raw/refs/heads/main/PowerBI/Titanic.zip) · [Walkthrough and DAX](PowerBI/Titanic/Review.md)
+
+Extract the entire ZIP, open the **.pbip** file in a current version of Power BI Desktop and choose **Home → Refresh**. Keep the Report and SemanticModel folders beside the project file. Each report has two pages, four slicers per page, DAX measures and an embedded Power Query snapshot. No external data credentials are required.
+
+The projects have passed structural and data checks. Desktop rendering and execution of DAX still need to be verified in Power BI Desktop.
+
+## Browser version
+
 [**Open the interactive Titanic dashboard**](https://adityapawar441.github.io/Python-and-AI-Training/)
 
 Use the five filters together to compare groups, switch between rates and counts, inspect passenger rows or export the selected records as CSV. The dashboard uses the same 891 records as the notebook. Open `docs/index.html` locally to use it offline. Run `python build_dashboard.py` after changing the input CSV to regenerate the browser data. The script verifies the original sample size and survival total.

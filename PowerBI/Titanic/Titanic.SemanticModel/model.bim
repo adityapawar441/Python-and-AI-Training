@@ -1,0 +1,347 @@
+{
+  "name": "Titanic",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Ticket",
+        "lineageTag": "dfbcb65b-34c2-5d55-9ec4-d3d9b2566438",
+        "columns": [
+          {
+            "name": "ClassKey",
+            "dataType": "int64",
+            "sourceColumn": "ClassKey",
+            "summarizeBy": "none",
+            "lineageTag": "30be3898-62c3-591c-84b9-a6fbc9d93c39",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Ticket class",
+            "dataType": "string",
+            "sourceColumn": "Ticket class",
+            "summarizeBy": "none",
+            "lineageTag": "df91ea5a-2113-561c-bac7-b31b4aa47f53"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ticket",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFyyywqLlGK1Yk20lEKTk3Oz0sBcYx1lEIyMouA7FgA\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"ClassKey\", \"Ticket class\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"ClassKey\", Int64.Type}, {\"Ticket class\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Demographics",
+        "lineageTag": "06564c95-4970-5728-8da0-ab473b3ccd37",
+        "columns": [
+          {
+            "name": "SexKey",
+            "dataType": "int64",
+            "sourceColumn": "SexKey",
+            "summarizeBy": "none",
+            "lineageTag": "2edf6e29-5836-54ef-9d63-ed5f1ee4db85",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Sex",
+            "dataType": "string",
+            "sourceColumn": "Sex",
+            "summarizeBy": "none",
+            "lineageTag": "40309877-00af-56bf-865a-e7fa7f62fabd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Demographics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFyS81NzElVitWJNtJR8gUzYwE=\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"SexKey\", \"Sex\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"SexKey\", Int64.Type}, {\"Sex\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Embarkation",
+        "lineageTag": "ff754eca-59c7-5d51-ab7c-7e791d21d519",
+        "columns": [
+          {
+            "name": "PortKey",
+            "dataType": "int64",
+            "sourceColumn": "PortKey",
+            "summarizeBy": "none",
+            "lineageTag": "61100350-69e5-5499-a4bd-2c2b7483214c",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Port",
+            "dataType": "string",
+            "sourceColumn": "Port",
+            "summarizeBy": "none",
+            "lineageTag": "d6eecacf-41ac-5fed-a420-f32708efb0c1"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Embarkation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFyzkgtSsovLUpXitWJNtJRCixNTc0rLskvzwMJGOsoBeeXlmQk5haU5INFTHSUQvOy88DysQA=\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"PortKey\", \"Port\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"PortKey\", Int64.Type}, {\"Port\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Passengers",
+        "lineageTag": "c28d4546-3d67-5721-9569-1abfeb08582a",
+        "columns": [
+          {
+            "name": "Row ID",
+            "dataType": "int64",
+            "sourceColumn": "Row ID",
+            "summarizeBy": "none",
+            "lineageTag": "d462839b-4538-5037-bdbd-6d77a2c0d8cd",
+            "formatString": "0"
+          },
+          {
+            "name": "ClassKey FK",
+            "dataType": "int64",
+            "sourceColumn": "ClassKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "eb926419-a0da-5ff3-9c3d-66eec75e9d22",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "SexKey FK",
+            "dataType": "int64",
+            "sourceColumn": "SexKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "5f79d0ec-f18d-50e6-bb66-21d21527d724",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "PortKey FK",
+            "dataType": "int64",
+            "sourceColumn": "PortKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "b22c68c2-2c30-5b0a-ac5f-0e0c2db00879",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Age",
+            "dataType": "double",
+            "sourceColumn": "Age",
+            "summarizeBy": "none",
+            "lineageTag": "b971c01a-a1ff-5f3a-a09f-a0255817c36f",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Age band",
+            "dataType": "string",
+            "sourceColumn": "Age band",
+            "summarizeBy": "none",
+            "lineageTag": "5f05c83b-1bb1-57cb-bcbe-90228fe47a7b"
+          },
+          {
+            "name": "Fare",
+            "dataType": "double",
+            "sourceColumn": "Fare",
+            "summarizeBy": "none",
+            "lineageTag": "9e538a58-59db-5c0f-bfe4-1d0ecd7362a2",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Fare band",
+            "dataType": "string",
+            "sourceColumn": "Fare band",
+            "summarizeBy": "none",
+            "lineageTag": "e34fcef6-519e-5f23-a6ad-98f188c37447"
+          },
+          {
+            "name": "Relatives",
+            "dataType": "int64",
+            "sourceColumn": "Relatives",
+            "summarizeBy": "none",
+            "lineageTag": "12244074-92fc-5a53-a295-95773c53be75",
+            "formatString": "0"
+          },
+          {
+            "name": "Family group",
+            "dataType": "string",
+            "sourceColumn": "Family group",
+            "summarizeBy": "none",
+            "lineageTag": "92ba0465-9195-5e4c-9d57-685d8e195993"
+          },
+          {
+            "name": "Survived",
+            "dataType": "int64",
+            "sourceColumn": "Survived",
+            "summarizeBy": "none",
+            "lineageTag": "66e8c75c-edfd-5baa-8ac9-ed98c4b677db",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Passengers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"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\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"Row ID\", \"ClassKey FK\", \"SexKey FK\", \"PortKey FK\", \"Age\", \"Age band\", \"Fare\", \"Fare band\", \"Relatives\", \"Family group\", \"Survived\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Row ID\", Int64.Type}, {\"ClassKey FK\", Int64.Type}, {\"SexKey FK\", Int64.Type}, {\"PortKey FK\", Int64.Type}, {\"Age\", type number}, {\"Age band\", type text}, {\"Fare\", type number}, {\"Fare band\", type text}, {\"Relatives\", Int64.Type}, {\"Family group\", type text}, {\"Survived\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Passenger count",
+            "expression": "COUNTROWS(Passengers)",
+            "description": "Counts passenger records in the current filter context.",
+            "formatString": "#,0",
+            "lineageTag": "a9f9b68e-8f2c-5451-b2a2-17268dc10bd8",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Survivors",
+            "expression": "SUM(Passengers[Survived])",
+            "description": "Survival is encoded as 1 or 0. Summing the flag counts survivors.",
+            "formatString": "#,0",
+            "lineageTag": "a5d7df20-1974-5edf-8f68-9c80010221ce",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Survival rate",
+            "expression": "DIVIDE([Survivors], [Passenger count])",
+            "description": "Dividing group totals keeps the denominator correct under filters and avoids averaging percentages.",
+            "formatString": "0.0%",
+            "lineageTag": "3cb8c7a4-4dcd-5701-be1b-c48729220e43",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Mean ticket fare",
+            "expression": "AVERAGE(Passengers[Fare])",
+            "description": "Recorded fares may include shared tickets.",
+            "formatString": "\"£\"#,0.00",
+            "lineageTag": "f31de861-ed0c-541e-b511-da5b2c4f0b8f",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Unknown ages",
+            "expression": "[Passenger count] - COUNT(Passengers[Age])",
+            "description": "COUNT ignores blank ages.",
+            "formatString": "#,0",
+            "lineageTag": "48768096-5c74-576a-9f84-fa90b243239f",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Known age rate",
+            "expression": "CALCULATE([Survival rate], KEEPFILTERS(Passengers[Age band] <> \"Unknown\"))",
+            "description": "Recompute survival using only passengers with a known age.",
+            "formatString": "0.0%",
+            "lineageTag": "52efe203-49dc-59d6-b1cf-8146895868a9",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Missing age rate",
+            "expression": "CALCULATE([Survival rate], KEEPFILTERS(Passengers[Age band] = \"Unknown\"))",
+            "description": "Compare missing-age records against known ages.",
+            "formatString": "0.0%",
+            "lineageTag": "c1bfd235-afcf-5c58-9514-10a662a61d1d",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Gap vs sample",
+            "expression": "[Survival rate] - CALCULATE([Survival rate], REMOVEFILTERS())",
+            "description": "Percentage-point difference from the whole sample, displayed as a percentage.",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "lineageTag": "780b84c5-359d-52f5-8a75-26365e8fea5b",
+            "displayFolder": "Analysis"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "eadcbde2-7aab-51a8-8b83-8cb5c605a432",
+        "fromTable": "Passengers",
+        "fromColumn": "ClassKey FK",
+        "toTable": "Ticket",
+        "toColumn": "ClassKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "927e0302-c819-5311-af4d-dbbf19dca2e3",
+        "fromTable": "Passengers",
+        "fromColumn": "SexKey FK",
+        "toTable": "Demographics",
+        "toColumn": "SexKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "2d30411b-b378-5457-b929-3aad53d4d8a0",
+        "fromTable": "Passengers",
+        "fromColumn": "PortKey FK",
+        "toTable": "Embarkation",
+        "toColumn": "PortKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
