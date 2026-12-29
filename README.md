@@ -1,5 +1,9 @@
 # Titanic survival analysis
 
+[**Open the interactive Titanic dashboard**](https://adityapawar441.github.io/Python-and-AI-Training/)
+
+Use the five filters together to compare groups, switch between rates and counts, inspect passenger rows or export the selected records as CSV. The dashboard uses the same 891 records as the notebook. Open `docs/index.html` locally to use it offline. Run `python build_dashboard.py` after changing the input CSV to regenerate the browser data. The script verifies the original sample size and survival total.
+
 [Open the executed notebook](Titanic.ipynb) · [Source dataset](https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv)
 
 Of 891 passengers in the sample, 342 survived (38.4%). Survival rates decreased from first to third class for both recorded sexes. The biggest gap between adjacent classes occurred at different points for each group.
